@@ -1,0 +1,22 @@
+{
+  "schema": "ecgmi.v1",
+  "input": {},
+  "quality": {
+    "usable": false,
+    "errors": [
+      "unreadable: JSON must have fs and equal-length leads: unknown unit: mm"
+    ],
+    "warnings": []
+  },
+  "mi": null,
+  "location": null,
+  "differential": null,
+  "model": {
+    "id": "E03_multilabel_inception",
+    "task": "multilabel",
+    "sha256": "a72927831b0fdb3b06e8620661beab8548650c8d3946ab5e44175e1f6b06f3cc",
+    "calibrated": true,
+    "val_prevalence": 0.24806201457977295
+  },
+  "disclaimer": "Research use only, not a diagnosis. Trained on PTB-XL (one German centre, 1989-1996); MI labels include old infarcts, so a flag does not mean acute MI."
+}

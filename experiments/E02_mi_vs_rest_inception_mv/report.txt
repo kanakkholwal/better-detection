@@ -1,0 +1,30 @@
+E02_mi_vs_rest_inception_mv on all of fold 10 (n=2203)
+  task=mi_vs_rest
+  AUC MI vs all non-MI: 0.9256
+  AUC MI vs NORM only:  0.9537
+  thresholds set on validation:
+                                    n  flagged@screen  flagged@balanced
+MI (sensitivity)                  553           0.958             0.939
+all non-MI (FPR)                 1650           0.383             0.309
+NORM, no MI (FPR)                 964           0.274             0.207
+STTC, no MI (FPR)                 383           0.569             0.491
+HYP, no MI (FPR)                  183           0.492             0.421
+CD, no MI (FPR)                   321           0.558             0.474
+MI Stadium I (sensitivity)         14           0.929             0.929
+MI Stadium II (sensitivity)         7           1.000             1.000
+MI Stadium II-III (sensitivity)   103           0.990             0.971
+MI Stadium III (sensitivity)       98           1.000             1.000
+MI unknown (sensitivity)          331           0.937             0.909
+  thresholds set on these rows for matched sensitivity (comparison only):
+                                    n  flagged@sens0.90  flagged@sens0.95
+MI (sensitivity)                  553             0.899             0.949
+all non-MI (FPR)                 1650             0.213             0.346
+NORM, no MI (FPR)                 964             0.122             0.240
+STTC, no MI (FPR)                 383             0.371             0.535
+HYP, no MI (FPR)                  183             0.301             0.475
+CD, no MI (FPR)                   321             0.368             0.511
+MI Stadium I (sensitivity)         14             0.929             0.929
+MI Stadium II (sensitivity)         7             1.000             1.000
+MI Stadium II-III (sensitivity)   103             0.961             0.981
+MI Stadium III (sensitivity)       98             0.959             1.000
+MI unknown (sensitivity)          331             0.858             0.924

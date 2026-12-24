@@ -1,0 +1,7 @@
+ptbxl/  Three PTB-XL v1.0.1 records (fold 10), 500 Hz. CC BY 4.0.
+        Wagner P. et al., PTB-XL, a large publicly available electrocardiography dataset. Sci Data 7, 154 (2020).
+        01157: IMI (inferior MI). 00271: ASMI (anteroseptal MI). 00009: NORM.
+philips/ Philips SierraECG XML sample exports from sierra-ecg-tools (MIT, Copyright (c) 2022 Christopher Watford).
+        philips_1_03.xml = 129DYPRG.XML, philips_1_04_demo.xml = 3191723_ZZDEMOPTONLY_1-04_orig.xml. Demo patients.
+DICOM   pydicom's bundled waveform_ecg.dcm (MIT), loaded at test time, not copied here.
+web/test/vectors/  Copy of pydicom's waveform_ecg.dcm (MIT) and vectors derived from the fixtures above.

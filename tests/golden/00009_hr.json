@@ -1,0 +1,59 @@
+{
+  "schema": "ecgmi.v1",
+  "input": {
+    "format": "wfdb",
+    "fs": 500.0,
+    "duration_s": 10.0,
+    "leads": [
+      "I",
+      "II",
+      "III",
+      "AVR",
+      "AVL",
+      "AVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "notes": []
+  },
+  "quality": {
+    "usable": true,
+    "errors": [],
+    "warnings": []
+  },
+  "mi": {
+    "probability": 0.0039,
+    "tier": "unlikely",
+    "flagged": false,
+    "operating_point": "screen",
+    "thresholds": {
+      "screen": 0.0656,
+      "balanced": 0.1055,
+      "rule_in": 0.5633
+    }
+  },
+  "location": {
+    "anterior": 0.0005,
+    "inferior": 0.001,
+    "lateral": 0.0036,
+    "posterior": 0.0002
+  },
+  "differential": {
+    "NORM": 0.9474,
+    "STTC": 0.0205,
+    "HYP": 0.0215,
+    "CD": 0.0512
+  },
+  "model": {
+    "id": "E03_multilabel_inception",
+    "task": "multilabel",
+    "sha256": "a72927831b0fdb3b06e8620661beab8548650c8d3946ab5e44175e1f6b06f3cc",
+    "calibrated": true,
+    "val_prevalence": 0.24806201457977295
+  },
+  "disclaimer": "Research use only, not a diagnosis. Trained on PTB-XL (one German centre, 1989-1996); MI labels include old infarcts, so a flag does not mean acute MI."
+}

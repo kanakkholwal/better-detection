@@ -1,0 +1,41 @@
+E03_multilabel_inception on all of fold 10 (n=2203)
+  task=multilabel
+  AUC MI vs all non-MI: 0.9246
+  AUC MI vs NORM only:  0.9570
+  thresholds set on validation:
+                                    n  flagged@screen  flagged@balanced
+MI (sensitivity)                  553           0.964             0.946
+all non-MI (FPR)                 1650           0.402             0.318
+NORM, no MI (FPR)                 964           0.270             0.198
+STTC, no MI (FPR)                 383           0.634             0.535
+HYP, no MI (FPR)                  183           0.546             0.475
+CD, no MI (FPR)                   321           0.570             0.464
+MI Stadium I (sensitivity)         14           0.929             0.929
+MI Stadium II (sensitivity)         7           1.000             1.000
+MI Stadium II-III (sensitivity)   103           0.971             0.961
+MI Stadium III (sensitivity)       98           1.000             1.000
+MI unknown (sensitivity)          331           0.952             0.924
+  thresholds set on these rows for matched sensitivity (comparison only):
+                                    n  flagged@sens0.90  flagged@sens0.95
+MI (sensitivity)                  553             0.899             0.949
+all non-MI (FPR)                 1650             0.221             0.335
+NORM, no MI (FPR)                 964             0.117             0.213
+STTC, no MI (FPR)                 383             0.405             0.556
+HYP, no MI (FPR)                  183             0.383             0.492
+CD, no MI (FPR)                   321             0.352             0.492
+MI Stadium I (sensitivity)         14             0.929             0.929
+MI Stadium II (sensitivity)         7             1.000             1.000
+MI Stadium II-III (sensitivity)   103             0.942             0.961
+MI Stadium III (sensitivity)       98             1.000             1.000
+MI unknown (sensitivity)          331             0.852             0.931
+  per-label AUC:
+           n_pos  AUC vs all  AUC within MI
+MI           553       0.925            NaN
+anterior     308       0.962          0.931
+inferior     328       0.936          0.917
+lateral      119       0.904          0.825
+posterior     10       0.775          0.722
+NORM         964       0.936            NaN
+STTC         523       0.923            NaN
+HYP          263       0.827            NaN
+CD           498       0.898            NaN

@@ -1,0 +1,13 @@
+synth_360_uv 12 360 3600
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -120 53951 0 I
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -85 46807 0 II
+synth_360_uv.dat 16 1.0(0)/uV 16 0 35 58394 0 III
+synth_360_uv.dat 16 1.0(0)/uV 16 0 102 15421 0 aVR
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -77 63605 0 aVL
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -25 52868 0 aVF
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -389 6302 0 V1
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -549 59721 0 V2
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -484 38179 0 V3
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -350 49370 0 V4
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -250 52572 0 V5
+synth_360_uv.dat 16 1.0(0)/uV 16 0 -45 65231 0 V6

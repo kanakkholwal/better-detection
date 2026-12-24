@@ -1,0 +1,291 @@
+{
+  "resample": [
+    {
+      "fs": 500,
+      "up": 1,
+      "down": 5,
+      "n_in": 5000,
+      "n_out": 1000,
+      "channels": 3,
+      "input": "web/test/vectors/resample/fs500.in.f64",
+      "output": "web/test/vectors/resample/fs500.out.f64"
+    },
+    {
+      "fs": 1000,
+      "up": 1,
+      "down": 10,
+      "n_in": 10000,
+      "n_out": 1000,
+      "channels": 3,
+      "input": "web/test/vectors/resample/fs1000.in.f64",
+      "output": "web/test/vectors/resample/fs1000.out.f64"
+    },
+    {
+      "fs": 250,
+      "up": 2,
+      "down": 5,
+      "n_in": 2500,
+      "n_out": 1000,
+      "channels": 3,
+      "input": "web/test/vectors/resample/fs250.in.f64",
+      "output": "web/test/vectors/resample/fs250.out.f64"
+    },
+    {
+      "fs": 360,
+      "up": 5,
+      "down": 18,
+      "n_in": 3600,
+      "n_out": 1000,
+      "channels": 3,
+      "input": "web/test/vectors/resample/fs360.in.f64",
+      "output": "web/test/vectors/resample/fs360.out.f64"
+    },
+    {
+      "fs": 128,
+      "up": 25,
+      "down": 32,
+      "n_in": 1280,
+      "n_out": 1000,
+      "channels": 3,
+      "input": "web/test/vectors/resample/fs128.in.f64",
+      "output": "web/test/vectors/resample/fs128.out.f64"
+    }
+  ],
+  "cases": [
+    {
+      "name": "00009_hr",
+      "files": [
+        "tests/fixtures/ptbxl/00009_hr.hea",
+        "tests/fixtures/ptbxl/00009_hr.dat"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "tests/golden/00009_hr.json",
+      "prepared": "web/test/vectors/prepared/00009_hr.f32"
+    },
+    {
+      "name": "00271_hr",
+      "files": [
+        "tests/fixtures/ptbxl/00271_hr.hea",
+        "tests/fixtures/ptbxl/00271_hr.dat"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "tests/golden/00271_hr.json",
+      "prepared": "web/test/vectors/prepared/00271_hr.f32"
+    },
+    {
+      "name": "01157_hr",
+      "files": [
+        "tests/fixtures/ptbxl/01157_hr.hea",
+        "tests/fixtures/ptbxl/01157_hr.dat"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "tests/golden/01157_hr.json",
+      "prepared": "web/test/vectors/prepared/01157_hr.f32"
+    },
+    {
+      "name": "philips_1_03",
+      "files": [
+        "tests/fixtures/philips/philips_1_03.xml"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "tests/golden/philips_1_03.json",
+      "prepared": "web/test/vectors/prepared/philips_1_03.f32"
+    },
+    {
+      "name": "philips_1_04_demo",
+      "files": [
+        "tests/fixtures/philips/philips_1_04_demo.xml"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "tests/golden/philips_1_04_demo.json",
+      "prepared": "web/test/vectors/prepared/philips_1_04_demo.f32"
+    },
+    {
+      "name": "dicom_waveform_ecg",
+      "files": [
+        "web/test/vectors/files/waveform_ecg.dcm"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "tests/golden/dicom_waveform_ecg.json",
+      "prepared": "web/test/vectors/prepared/dicom_waveform_ecg.f32"
+    },
+    {
+      "name": "00271_hr_balanced",
+      "files": [
+        "tests/fixtures/ptbxl/00271_hr.hea",
+        "tests/fixtures/ptbxl/00271_hr.dat"
+      ],
+      "read": {},
+      "run": {
+        "operating_point": "balanced",
+        "prevalence": 0.05
+      },
+      "expected": "web/test/vectors/expected/00271_hr_balanced.json",
+      "prepared": "web/test/vectors/prepared/00271_hr_balanced.f32"
+    },
+    {
+      "name": "synth_212",
+      "files": [
+        "web/test/vectors/files/synth_212.hea",
+        "web/test/vectors/files/synth_212.dat"
+      ],
+      "read": {},
+      "run": {
+        "prevalence": 0.3
+      },
+      "expected": "web/test/vectors/expected/synth_212.json",
+      "prepared": "web/test/vectors/prepared/synth_212.f32"
+    },
+    {
+      "name": "synth_360_uv",
+      "files": [
+        "web/test/vectors/files/synth_360_uv.hea",
+        "web/test/vectors/files/synth_360_uv.dat"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/synth_360_uv.json",
+      "prepared": "web/test/vectors/prepared/synth_360_uv.f32"
+    },
+    {
+      "name": "synth_250_time_uv",
+      "files": [
+        "web/test/vectors/files/synth_250_time_uv.csv"
+      ],
+      "read": {
+        "units": "uV"
+      },
+      "run": {},
+      "expected": "web/test/vectors/expected/synth_250_time_uv.json",
+      "prepared": "web/test/vectors/prepared/synth_250_time_uv.f32"
+    },
+    {
+      "name": "synth_500_names",
+      "files": [
+        "web/test/vectors/files/synth_500_names.csv"
+      ],
+      "read": {
+        "fs": 500
+      },
+      "run": {},
+      "expected": "web/test/vectors/expected/synth_500_names.json",
+      "prepared": "web/test/vectors/prepared/synth_500_names.f32"
+    },
+    {
+      "name": "synth_128_mdc",
+      "files": [
+        "web/test/vectors/files/synth_128_mdc.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/synth_128_mdc.json",
+      "prepared": "web/test/vectors/prepared/synth_128_mdc.f32"
+    },
+    {
+      "name": "synth_muse_8lead",
+      "files": [
+        "web/test/vectors/files/synth_muse_8lead.xml"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/synth_muse_8lead.json",
+      "prepared": "web/test/vectors/prepared/synth_muse_8lead.f32"
+    },
+    {
+      "name": "synth_edf",
+      "files": [
+        "web/test/vectors/files/synth_edf.edf"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/synth_edf.json",
+      "prepared": "web/test/vectors/prepared/synth_edf.f32"
+    },
+    {
+      "name": "warn_clipped",
+      "files": [
+        "web/test/vectors/files/warn_clipped.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/warn_clipped.json",
+      "prepared": "web/test/vectors/prepared/warn_clipped.f32"
+    },
+    {
+      "name": "warn_units",
+      "files": [
+        "web/test/vectors/files/warn_units.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/warn_units.json",
+      "prepared": "web/test/vectors/prepared/warn_units.f32"
+    },
+    {
+      "name": "warn_lead_i_inverted",
+      "files": [
+        "web/test/vectors/files/warn_lead_i_inverted.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/warn_lead_i_inverted.json",
+      "prepared": "web/test/vectors/prepared/warn_lead_i_inverted.f32"
+    },
+    {
+      "name": "err_flat",
+      "files": [
+        "web/test/vectors/files/err_flat.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/err_flat.json",
+      "prepared": null
+    },
+    {
+      "name": "err_short",
+      "files": [
+        "web/test/vectors/files/err_short.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/err_short.json",
+      "prepared": null
+    },
+    {
+      "name": "err_rate",
+      "files": [
+        "web/test/vectors/files/err_rate.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/err_rate.json",
+      "prepared": null
+    },
+    {
+      "name": "err_units",
+      "files": [
+        "web/test/vectors/files/err_units.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/err_units.json",
+      "prepared": null
+    },
+    {
+      "name": "err_missing",
+      "files": [
+        "web/test/vectors/files/err_missing.json"
+      ],
+      "read": {},
+      "run": {},
+      "expected": "web/test/vectors/expected/err_missing.json",
+      "prepared": null
+    }
+  ]
+}

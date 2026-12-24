@@ -1,0 +1,32 @@
+{
+  "task": "multilabel_noaux",
+  "model": "Inception",
+  "keep_amplitude": false,
+  "data_root": "C:/Users/kanak/data/ptbxl_kaggle/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.1",
+  "out": "C:\\Users\\kanak\\Coding\\research\\better-detection\\experiments\\E04_multilabel_noaux_inception",
+  "labels": [
+    "MI",
+    "anterior",
+    "inferior",
+    "lateral",
+    "posterior"
+  ],
+  "pos_weight": [
+    2.9737980365753174,
+    6.063993453979492,
+    5.649256229400635,
+    10.0,
+    10.0
+  ],
+  "thresholds": {
+    "screen": 0.3174632787704468,
+    "balanced": 0.3943423330783844
+  },
+  "best_epoch": 13,
+  "best_val_mi_auc": 0.9296470900367424,
+  "git_commit": "6377703",
+  "git_dirty": true,
+  "ptbxl_csv_sha1": "d83f9aaedcf19856125a5a34f46d2c5e0c22ec94",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+}

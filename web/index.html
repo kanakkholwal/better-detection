@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Research-only MI screening model for 12-lead ECG files, run entirely in your browser." />
+    <title>ECG MI screen (research use only)</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>ECG MI screen</h1>
+      <p class="notice" role="note">
+        <strong>Research use only. Not a diagnosis.</strong>
+        Do not use this to make clinical decisions. Files are read in this browser and never uploaded.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="load-heading" class="panel">
+        <h2 id="load-heading">Load a 12-lead ECG</h2>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="files" multiple />
+          <span class="dropzone-title">Drop ECG files here or choose files</span>
+          <span class="dropzone-hint">
+            WFDB (select the .hea and .dat together), CSV, JSON, GE MUSE XML, Philips XML, EDF or BDF, DICOM waveform.
+          </span>
+        </label>
+
+        <div class="options">
+          <div class="field">
+            <label for="operating-point">Operating point</label>
+            <select id="operating-point">
+              <option value="screen">Screen (97% validation sensitivity)</option>
+              <option value="balanced">Balanced (95% validation sensitivity)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prevalence">Prevalence (optional)</label>
+            <input id="prevalence" type="number" inputmode="decimal" min="0.001" max="0.999" step="any" placeholder="e.g. 0.05" aria-describedby="prevalence-help" />
+            <small id="prevalence-help">Also re-weights P(MI) to this prior, between 0 and 1.</small>
+          </div>
+          <details class="field csv-options">
+            <summary>CSV options</summary>
+            <div class="field">
+              <label for="csv-fs">Sampling rate (Hz)</label>
+              <input id="csv-fs" type="number" inputmode="numeric" min="100" step="1" placeholder="from time column" />
+            </div>
+            <div class="field">
+              <label for="csv-units">Units</label>
+              <select id="csv-units">
+                <option value="mV">mV</option>
+                <option value="uV">µV</option>
+                <option value="V">V</option>
+              </select>
+            </div>
+          </details>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Loading model…</p>
+      </section>
+
+      <section id="results" aria-label="Results"></section>
+    </main>
+
+    <footer class="site-footer">
+      <p id="disclaimer"></p>
+      <p id="model-line" class="muted"></p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
