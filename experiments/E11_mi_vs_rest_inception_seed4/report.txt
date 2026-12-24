@@ -1,0 +1,31 @@
+E11_mi_vs_rest_inception_seed4 on all of fold 10 (n=2203)
+  task=mi_vs_rest
+  AUC MI vs all non-MI: 0.9257
+  AUC MI vs NORM only:  0.9579
+  calibration of P(MI) (prevalence 0.251): Brier 0.0902, ECE 0.0138
+  thresholds set on validation:
+                                    n  flagged@screen  flagged@balanced  flagged@rule_in
+MI (sensitivity)                  553           0.969             0.937            0.624
+all non-MI (FPR)                 1650           0.419             0.285            0.048
+NORM, no MI (FPR)                 964           0.274             0.161            0.017
+STTC, no MI (FPR)                 383           0.627             0.478            0.091
+HYP, no MI (FPR)                  183           0.612             0.486            0.131
+CD, no MI (FPR)                   321           0.620             0.467            0.118
+MI Stadium I (sensitivity)         14           1.000             0.929            0.786
+MI Stadium II (sensitivity)         7           1.000             1.000            0.857
+MI Stadium II-III (sensitivity)   103           0.990             0.971            0.680
+MI Stadium III (sensitivity)       98           0.990             0.969            0.786
+MI unknown (sensitivity)          331           0.955             0.915            0.547
+  thresholds set on these rows for matched sensitivity (comparison only):
+                                    n  flagged@sens0.90  flagged@sens0.95
+MI (sensitivity)                  553             0.899             0.949
+all non-MI (FPR)                 1650             0.215             0.313
+NORM, no MI (FPR)                 964             0.111             0.179
+STTC, no MI (FPR)                 383             0.371             0.522
+HYP, no MI (FPR)                  183             0.366             0.525
+CD, no MI (FPR)                   321             0.368             0.498
+MI Stadium I (sensitivity)         14             0.929             0.929
+MI Stadium II (sensitivity)         7             1.000             1.000
+MI Stadium II-III (sensitivity)   103             0.932             0.971
+MI Stadium III (sensitivity)       98             0.969             0.969
+MI unknown (sensitivity)          331             0.864             0.937

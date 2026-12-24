@@ -3,6 +3,14 @@
 Newest first. Each entry: question, change, result, decision. Numbers come from runs, not estimates.
 Experiment folders are in `experiments/`; the cross-model table is `docs/benchmarks.md`.
 
+## 2026-12-24 (later): external validation, variance, capacity, manuscript
+
+- External sets (PhysioNet 2021; thresholds frozen on PTB-XL): E03 AUC 0.870 PTB, 0.879 CPSC-Extra, 0.937 Ningbo;
+  E00 0.741, 0.748, 0.891. On Ningbo E00 wins MI vs normal (0.991 vs 0.981) and loses MI vs all.
+- Calibration: temperature scaling left ECE ~0.19; pos_weight shifts logits by log(w), so switched to Platt (ECE 0.010).
+- Seeds: 5 per config, SD of fold-10 AUC 0.001-0.002. XResNet101 (145x params) 0.915, worse and 20x slower.
+- Decision (product): ship E03, the multi-label Inception model.
+
 ## 2026-12-24: MI vs everything, infarct regions, repo restructure
 
 **Question.** Does the MI-vs-NORM model hold up on the ECGs it never saw in training: abnormal, but not MI?

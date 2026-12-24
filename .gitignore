@@ -229,3 +229,10 @@ __marimo__/
 
 # local plans and scratch
 .local/
+
+# unpublished manuscripts
+manuscript/
+
+# Over GitHub's 100 MB limit; regenerate with: python -m ecgmi.train --task multilabel --model XResNet101
+experiments/E13_multilabel_xresnet101/model.pt
+experiments/E13_multilabel_xresnet101/model.onnx

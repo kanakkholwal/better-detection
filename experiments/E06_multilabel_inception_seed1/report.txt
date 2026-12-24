@@ -1,0 +1,42 @@
+E06_multilabel_inception_seed1 on all of fold 10 (n=2203)
+  task=multilabel
+  AUC MI vs all non-MI: 0.9239
+  AUC MI vs NORM only:  0.9566
+  calibration of P(MI) (prevalence 0.251): Brier 0.0925, ECE 0.0164
+  thresholds set on validation:
+                                    n  flagged@screen  flagged@balanced  flagged@rule_in
+MI (sensitivity)                  553           0.964             0.953            0.608
+all non-MI (FPR)                 1650           0.370             0.319            0.056
+NORM, no MI (FPR)                 964           0.237             0.188            0.022
+STTC, no MI (FPR)                 383           0.601             0.548            0.102
+HYP, no MI (FPR)                  183           0.563             0.497            0.093
+CD, no MI (FPR)                   321           0.545             0.477            0.128
+MI Stadium I (sensitivity)         14           1.000             1.000            0.857
+MI Stadium II (sensitivity)         7           1.000             1.000            0.857
+MI Stadium II-III (sensitivity)   103           0.990             0.981            0.699
+MI Stadium III (sensitivity)       98           1.000             1.000            0.724
+MI unknown (sensitivity)          331           0.943             0.927            0.529
+  thresholds set on these rows for matched sensitivity (comparison only):
+                                    n  flagged@sens0.90  flagged@sens0.95
+MI (sensitivity)                  553             0.899             0.949
+all non-MI (FPR)                 1650             0.199             0.306
+NORM, no MI (FPR)                 964             0.106             0.179
+STTC, no MI (FPR)                 383             0.355             0.525
+HYP, no MI (FPR)                  183             0.350             0.481
+CD, no MI (FPR)                   321             0.343             0.461
+MI Stadium I (sensitivity)         14             0.929             1.000
+MI Stadium II (sensitivity)         7             1.000             1.000
+MI Stadium II-III (sensitivity)   103             0.951             0.981
+MI Stadium III (sensitivity)       98             0.980             1.000
+MI unknown (sensitivity)          331             0.855             0.921
+  per-label AUC:
+           n_pos  AUC vs all  AUC within MI
+MI           553       0.924            NaN
+anterior     308       0.963          0.936
+inferior     328       0.941          0.900
+lateral      119       0.901          0.812
+posterior     10       0.826          0.756
+NORM         964       0.938            NaN
+STTC         523       0.922            NaN
+HYP          263       0.830            NaN
+CD           498       0.905            NaN

@@ -186,7 +186,82 @@ class ResNet1D(nn.Module):
         return self.head(z)
 
 
-MODELS = {"SimpleCNN": SimpleCNN, "Inception": InceptionNet, "ResNet": ResNet1D}
+class _XBottleneck(nn.Module):
+    """ResNet-D bottleneck (He et al. 2019, "Bag of Tricks"): stride in the 3-tap conv, avg-pool shortcut."""
+
+    def __init__(self, cin: int, mid: int, stride: int, k: int = 5, expansion: int = 4):
+        super().__init__()
+        cout = mid * expansion
+        self.convs = nn.Sequential(
+            nn.Conv1d(cin, mid, 1, bias=False),
+            nn.BatchNorm1d(mid),
+            nn.ReLU(inplace=True),
+            nn.Conv1d(mid, mid, k, stride=stride, padding=k // 2, bias=False),
+            nn.BatchNorm1d(mid),
+            nn.ReLU(inplace=True),
+            nn.Conv1d(mid, cout, 1, bias=False),
+            nn.BatchNorm1d(cout),
+        )
+        short = []
+        if stride != 1:
+            short.append(nn.AvgPool1d(stride, ceil_mode=True))
+        if cin != cout:
+            short += [nn.Conv1d(cin, cout, 1, bias=False), nn.BatchNorm1d(cout)]
+        self.shortcut = nn.Sequential(*short)
+        self.relu = nn.ReLU(inplace=True)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.relu(self.convs(x) + self.shortcut(x))
+
+
+class XResNet1D(nn.Module):
+    """1D XResNet as used by the PTB-XL benchmark (Strodthoff et al. 2021); same 128-d head as the other nets."""
+
+    def __init__(
+        self,
+        layers: tuple[int, ...],
+        n_outputs: int = 1,
+        in_channels: int = NUM_LEADS,
+        emb_dim: int = EMBEDDING_DIM,
+        k: int = 5,
+    ):
+        super().__init__()
+        stem = []
+        for i, (cin, cout) in enumerate(zip((in_channels, 32, 32), (32, 32, 64), strict=True)):
+            stem += [
+                nn.Conv1d(cin, cout, k, stride=2 if i == 0 else 1, padding=k // 2, bias=False),
+                nn.BatchNorm1d(cout),
+                nn.ReLU(inplace=True),
+            ]
+        stem.append(nn.MaxPool1d(3, stride=2, padding=1))
+        blocks, cin = [], 64
+        for stage, (n, mid) in enumerate(zip(layers, (64, 128, 256, 512), strict=True)):
+            for j in range(n):
+                blocks.append(_XBottleneck(cin, mid, 2 if j == 0 and stage > 0 else 1, k))
+                cin = mid * 4
+        self.trunk = nn.Sequential(*stem, *blocks, nn.AdaptiveAvgPool1d(1))
+        self.penult = nn.Sequential(nn.Flatten(), nn.Linear(cin, emb_dim), nn.ReLU(inplace=True))
+        self.dropout = nn.Dropout(0.3)
+        self.head = nn.Linear(emb_dim, n_outputs)
+        self.apply(_init_weights)
+        # Zero-init the last BN of each block so every block starts as identity ("Bag of Tricks").
+        for block in blocks:
+            nn.init.zeros_(block.convs[-1].weight)
+
+    def penultimate(self, x: torch.Tensor) -> torch.Tensor:
+        return self.penult(self.trunk(x))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.head(self.dropout(self.penultimate(x)))
+
+
+MODELS = {
+    "SimpleCNN": SimpleCNN,
+    "Inception": InceptionNet,
+    "ResNet": ResNet1D,
+    "XResNet50": lambda n=1: XResNet1D((3, 4, 6, 3), n),
+    "XResNet101": lambda n=1: XResNet1D((3, 4, 23, 3), n),
+}
 
 
 def build_model(name: str, n_outputs: int = 1) -> nn.Module:

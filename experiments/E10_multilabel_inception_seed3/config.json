@@ -1,0 +1,67 @@
+{
+  "task": "multilabel",
+  "model": "Inception",
+  "keep_amplitude": false,
+  "data_root": "C:/Users/kanak/data/ptbxl_kaggle/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.1",
+  "out": "C:\\Users\\kanak\\Coding\\research\\better-detection\\experiments\\E10_multilabel_inception_seed3",
+  "seed": 3,
+  "labels": [
+    "MI",
+    "anterior",
+    "inferior",
+    "lateral",
+    "posterior",
+    "NORM",
+    "STTC",
+    "HYP",
+    "CD"
+  ],
+  "pos_weight": [
+    2.9737980365753174,
+    6.063993453979492,
+    5.649256229400635,
+    10.0,
+    10.0,
+    1.2927567958831787,
+    3.1595518589019775,
+    7.223008155822754,
+    3.4583334922790527
+  ],
+  "thresholds": {
+    "screen": 0.052957931070568766,
+    "balanced": 0.08178004088451227,
+    "rule_in": 0.5823533639770102
+  },
+  "calibration": {
+    "method": "platt",
+    "scale": [
+      0.7424319979002547,
+      0.7984907150034527,
+      0.760882040735344,
+      0.6590160340854989,
+      0.7211340505752625,
+      0.8339535364022242,
+      0.8305242435432798,
+      0.8286180762786799,
+      0.9134025681617616
+    ],
+    "bias": [
+      -0.34667758765454915,
+      -0.8821774136572395,
+      -1.2161870339373628,
+      -0.8370255257807393,
+      -1.5256361048967646,
+      -0.6102941504946321,
+      -0.9992032867897915,
+      -1.4678777891596508,
+      -0.9003361181891691
+    ]
+  },
+  "best_epoch": 14,
+  "best_val_mi_auc": 0.9276828871330218,
+  "git_commit": "cd75073",
+  "git_dirty": true,
+  "ptbxl_csv_sha1": "d83f9aaedcf19856125a5a34f46d2c5e0c22ec94",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+}

@@ -12,7 +12,6 @@ import { createRunner } from "./core/runner";
 import { type EcgRecord, groupFiles, type InputFile } from "./readers";
 import { stem } from "./readers/util";
 import { drawEcg } from "./ui/plot";
-import "./style.css";
 
 // Single-threaded WASM needs no cross-origin isolation; the binary is a hashed same-origin asset.
 ort.env.wasm.numThreads = 1;

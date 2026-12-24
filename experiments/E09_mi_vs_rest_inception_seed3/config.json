@@ -1,0 +1,35 @@
+{
+  "task": "mi_vs_rest",
+  "model": "Inception",
+  "keep_amplitude": false,
+  "data_root": "C:/Users/kanak/data/ptbxl_kaggle/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.1",
+  "out": "C:\\Users\\kanak\\Coding\\research\\better-detection\\experiments\\E09_mi_vs_rest_inception_seed3",
+  "seed": 3,
+  "labels": [
+    "MI"
+  ],
+  "pos_weight": [
+    2.9737980365753174
+  ],
+  "thresholds": {
+    "screen": 0.04849641845639681,
+    "balanced": 0.09884315595207536,
+    "rule_in": 0.5540515272701376
+  },
+  "calibration": {
+    "method": "platt",
+    "scale": [
+      0.6816084997821479
+    ],
+    "bias": [
+      -0.3282430111403654
+    ]
+  },
+  "best_epoch": 12,
+  "best_val_mi_auc": 0.9263462927621018,
+  "git_commit": "cd75073",
+  "git_dirty": true,
+  "ptbxl_csv_sha1": "d83f9aaedcf19856125a5a34f46d2c5e0c22ec94",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+}

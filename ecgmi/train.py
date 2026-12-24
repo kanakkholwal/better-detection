@@ -128,9 +128,13 @@ def main() -> None:
     ap.add_argument("--keep-amplitude", action="store_true", help="remove baseline only, skip the z-score")
     ap.add_argument("--data-root", help="existing PTB-XL folder; downloaded if omitted")
     ap.add_argument("--out", type=Path, help="experiment folder; default experiments/E<next>_<task>_<model>")
+    ap.add_argument("--seed", type=int, default=C.SEED, help="init and shuffle seed; repeat runs measure variance")
     args = ap.parse_args()
+    # make_loader and set_determinism read C.SEED at call time.
+    C.SEED = args.seed
 
     stem = f"{args.task}_{args.model.lower()}" + ("_mv" if args.keep_amplitude else "")
+    stem += "" if args.seed == 42 else f"_seed{args.seed}"
     out = args.out or next_experiment_dir(stem)
     out.mkdir(parents=True, exist_ok=False)
     log_file = (out / "train.log").open("w", encoding="utf-8")
